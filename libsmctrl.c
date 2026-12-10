@@ -208,6 +208,8 @@ void libsmctrl_set_next_mask(uint64_t mask) {
 #define CU_13_3_MASK_OFF 0x5fc
 // 13.3 tested on 610.57.04
 #define CU_13_4_MASK_OFF 0x648
+// 13.5 tested on 620.73.04 (RTX 5090)
+#define CU_13_5_MASK_OFF 0x688
 // 13.4 tested on 615.71.09
 
 // Offsets for the stream struct on Jetson aarch64
@@ -348,6 +350,9 @@ int libsmctrl_set_stream_mask_ext(void* stream, uint128_t mask) {
 		break;
 	case 13040:
 		hw_mask_v2 = (void*)(stream_struct_base + CU_13_4_MASK_OFF);
+		break;
+	case 13050:
+		hw_mask_v2 = (void*)(stream_struct_base + CU_13_5_MASK_OFF);
 		break;
 #elif __aarch64__
 	case 9000: {
